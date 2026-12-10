@@ -76,7 +76,7 @@ syslog_start() {
     fi
 
     # shellcheck disable=SC2016
-    export SYSLOG_DESTINATION_STDOUT_TEMPLATE=${SYSLOG_DESTINATION_STDOUT_TEMPLATE:-'${HOUR}:${MIN}:${SEC} ${TZ} ${HOST} [${LEVEL}] ${MESSAGE}'}
+    export SYSLOG_DESTINATION_STDOUT_TEMPLATE=${SYSLOG_DESTINATION_STDOUT_TEMPLATE:-'${HOUR}:${MIN}:${SEC} ${TZ} ${HOST} [${LEVEL}] [$(basename ${FILE_NAME})] ${MESSAGE}'}
 
     if is_boolean_yes "${SYSLOG_JSON}"; then
         info "syslog-ng: Logging mode is JSON"
